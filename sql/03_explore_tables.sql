@@ -30,3 +30,31 @@ SELECT customer_state, COUNT(*) AS n_customers
 FROM customers
 GROUP BY customer_state
 ORDER BY n_customers DESC;
+
+-- 5) order_items: rows per order (an order can have several items)
+SELECT items_per_order, COUNT(*) AS n_orders
+FROM (
+  SELECT order_id, COUNT(*) AS items_per_order
+  FROM order_items
+  GROUP BY order_id
+)
+GROUP BY items_per_order
+ORDER BY items_per_order;
+
+-- 6) order_items: distinct sellers per order
+SELECT sellers_per_order, COUNT(*) AS n_orders
+FROM (
+  SELECT order_id, COUNT(DISTINCT seller_id) AS sellers_per_order
+  FROM order_items
+  GROUP BY order_id
+)
+GROUP BY sellers_per_order
+ORDER BY sellers_per_order;
+
+-- 7) Orders with no rows in order_items, by status (775 expected)
+SELECT o.order_status, COUNT(*) AS n_orders
+FROM orders o
+LEFT JOIN order_items oi ON o.order_id = oi.order_id
+WHERE oi.order_id IS NULL
+GROUP BY o.order_status
+ORDER BY n_orders DESC;
