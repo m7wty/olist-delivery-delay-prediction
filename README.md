@@ -1,6 +1,46 @@
-# olist-delivery-delay-prediction
-Predicting late deliveries on Olist e-commerce orders using SQL, Python, and ML.
+# Olist Late-Delivery Prediction
 
+Can we tell at purchase time that an order is likely to arrive late?
+Flagging risky orders early would let a marketplace warn customers or
+follow up with sellers before the promised date is missed.
+
+**Status:** data preparation is done. EDA and modelling are next.
+
+## Key numbers
+
+| Metric | Value |
+|---|---|
+| Delivered orders analyzed | 96,470 |
+| Late orders | 6,534 (6.77%) |
+| On-time orders | 89,936 |
+
+The target is imbalanced, so accuracy alone would be misleading.
+The model will be judged on precision, recall and PR-AUC for late orders.
+
+## Project structure
+
+- `sql/`: late definition, table exploration, building the clean dataset
+- `data/orders_clean.csv`: one row per delivered order
+- `notebooks/`: loading and describing the data
+
+## How to run
+
+1. Install the libraries: `pip install pandas jupyter`
+2. Open `notebooks/01_load_and_describe.ipynb` and run all cells.
+
+To rebuild the dataset from scratch:
+
+1. Download the *Brazilian E-Commerce Public Dataset by Olist* from Kaggle.
+2. Import the CSV files into SQLite as `orders`, `customers`, `order_items`,
+   `order_payments`, `order_reviews`, `products`, `sellers`, `geolocation`
+   and `category_translation`.
+3. Run `sql/04_build_orders_clean.sql` and export the result to
+   `data/orders_clean.csv`.
+
+## Next steps
+
+- EDA: late rate by customer state, month and freight cost
+- Baseline model, evaluated with precision, recall and PR-AUC
 
 ## Data decisions
 
