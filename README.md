@@ -11,7 +11,7 @@ Can we tell at purchase time that an order is likely to arrive late? Flagging ri
 | Delivered orders analyzed | 96,470 |
 | Late orders | 6,534 (6.77%) |
 | On-time orders | 89,936 |
-| Purchase date range | [fill in after checking min/max of order_purchase_timestamp] |
+| Purchase date range | [2016-09-15 to 2018-08-29]|
 
 The target is imbalanced: a model that always predicts "on time" scores 93.2% accuracy and catches 0% of late orders. So accuracy is not used. The model is judged on **precision, recall, F1 and PR-AUC for the late class**.
 
@@ -70,10 +70,18 @@ The model must beat these, evaluated on the same time-based test set:
 - **Missing category:** 1,358 orders (1.4%) have no product category. Kept as `unknown`. Their late rate (7.14%) is close to the rest (6.77%).
 - **Output:** `data/orders_clean.csv`, 96,470 rows, one per order.
 
-## Next steps
+## EDA findings
 
-1. EDA: late rate by customer state, seller state, category, month and freight cost
-2. Time-based train/test split
-3. Baselines, then logistic regression and a tree-based model
-4. Evaluate with precision, recall, F1, PR-AUC and top-10% capture
+- Late rate varies by customer state, from 2.8% (AM) to 21.4% (AL).
+- Orders shipped from a seller outside the customer's state are later more often in most large states (e.g. RJ: 12.7% vs 4.7%).
+- Lateness follows the tail of the delivery-time distribution (p90 vs promised days), not the average.
+
+## Decisions log
+
+| Decision | Reason | Answer for the professor |
+|---|---|---|
+| Use `customer_state` and `seller_state` as features | Late rate differs by state, and cross-state shipping is later in most states | "State explains part of the risk, and seller location adds separate information." |
+| Exclude states with small samples from conclusions | Rates based on under 50 orders can change with one order | "I don't draw conclusions from small samples, whatever the rate." |
+| Measure lateness by rate, not average delivery time | The average hides the tail, and lateness happens when the tail passes the promise | "I use rate and p90, because the average doesn't explain lateness." |
+| Compare rates within each customer state | The overall comparison is distorted by São Paulo's share of orders | "I compared within each state to avoid the effect of order distribution." |
 
