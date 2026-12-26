@@ -82,6 +82,6 @@ The model must beat these, evaluated on the same time-based test set:
 |---|---|---|
 | Use `customer_state` and `seller_state` as features | Late rate differs by state, and cross-state shipping is later in most states | "State explains part of the risk, and seller location adds separate information." |
 | Exclude states with small samples from conclusions | Rates based on under 50 orders can change with one order | "I don't draw conclusions from small samples, whatever the rate." |
-| Measure lateness by rate, not average delivery time | The average hides the tail, and lateness happens when the tail passes the promise | "I use rate and p90, because the average doesn't explain lateness." |
+| Measure lateness by rate and severity | Rate shows how often orders are late. Severity (median and p90 of days late) shows how late they are. A p90 over all orders hides delays in low-rate states, so severity is computed on late orders only | "I separate how often orders are late from how late they are. I measure severity only on late orders, because a p90 over all orders hides delays in states where most orders are on time." |
 | Compare rates within each customer state | The overall comparison is distorted by São Paulo's share of orders | "I compared within each state to avoid the effect of order distribution." |
 
