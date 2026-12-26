@@ -74,7 +74,7 @@ The model must beat these, evaluated on the same time-based test set:
 
 - Late rate varies by customer state, from 2.8% (AM) to 21.4% (AL).
 - Orders shipped from a seller outside the customer's state are later more often in most large states (e.g. RJ: 12.7% vs 4.7%).
-- Lateness follows the tail of the delivery-time distribution (p90 vs promised days), not the average.
+- Lateness is better described by how often orders are late (rate) and how late the late orders are (median and p90 of days late, computed on late orders only). The average delivery time alone does not explain it.
 
 ## Decisions log
 
